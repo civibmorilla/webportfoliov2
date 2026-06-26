@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Civib Morilla | Full Stack Web Developer</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@600;700;800&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#2d3039",
+                        "on-primary-container": "#00275f",
+                        "tertiary-fixed": "#dae2fd",
+                        "surface-bright": "#363941",
+                        "tertiary-container": "#8990a8",
+                        "on-primary": "#002d6d",
+                        "surface-variant": "#32353d",
+                        "surface-container-high": "#272a32",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "on-secondary": "#3f2e00",
+                        "on-surface-variant": "#c2c6d7",
+                        "tertiary": "#bec6e0",
+                        "inverse-surface": "#e1e2ed",
+                        "on-primary-fixed": "#001944",
+                        "on-primary-fixed-variant": "#004299",
+                        "secondary": "#ffdf9e",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "background": "#10131b",
+                        "primary": "#afc6ff",
+                        "secondary-container": "#fabd00",
+                        "surface-container-low": "#191b23",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#d9e2ff",
+                        "on-secondary-fixed": "#261a00",
+                        "text-dimmed": "#94A3B8",
+                        "primary-container": "#528dff",
+                        "secondary-fixed-dim": "#fabd00",
+                        "surface-elevated": "#1E293B",
+                        "primary-fixed-dim": "#afc6ff",
+                        "inverse-primary": "#0059c7",
+                        "surface-container-highest": "#32353d",
+                        "on-error-container": "#ffdad6",
+                        "on-background": "#e1e2ed",
+                        "surface-container-lowest": "#0b0e15",
+                        "surface-dim": "#10131b",
+                        "on-secondary-container": "#6a4e00",
+                        "surface": "#10131b",
+                        "on-tertiary-container": "#22293d",
+                        "border-subtle": "#334155",
+                        "on-tertiary": "#283044",
+                        "success": "#10B981",
+                        "outline": "#8c90a0",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "on-tertiary-fixed": "#131b2e",
+                        "secondary-fixed": "#ffdf9e",
+                        "error": "#ffb4ab",
+                        "surface-container": "#1d1f27",
+                        "outline-variant": "#424754",
+                        "surface-tint": "#afc6ff",
+                        "on-error": "#690005",
+                        "on-surface": "#e1e2ed"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "0.5rem",
+                        "container-max": "1200px",
+                        "stack-lg": "1.5rem",
+                        "section-gap": "8rem",
+                        "grid-gutter": "2rem",
+                        "stack-md": "1rem"
+                    },
+                    "fontFamily": {
+                        "label-md": ["JetBrains Mono"],
+                        "headline-xl": ["Hanken Grotesk"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Hanken Grotesk"],
+                        "headline-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-xl": ["48px", {"lineHeight": "56px", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 40px rgba(175, 198, 255, 0.15);
+        }
+        body {
+            background-color: #10131b;
+            color: #e1e2ed;
+        }
+        .mesh-gradient {
+            background: radial-gradient(at 0% 0%, hsla(225,39%,15%,1) 0, transparent 50%), 
+                        radial-gradient(at 50% 0%, hsla(220,50%,10%,1) 0, transparent 50%), 
+                        radial-gradient(at 100% 0%, hsla(215,60%,15%,1) 0, transparent 50%);
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- Background Shader -->
+<div class="fixed inset-0 -z-10 mesh-gradient opacity-40"></div>
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-lg border-b border-border-subtle shadow-sm px-8 py-4 flex justify-between items-center max-w-container-max mx-auto left-0 right-0">
+<div class="flex items-center gap-4">
+<img alt="Civib Morilla Logo" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLv-bGRWJiGcwR7aT3gIMnf_h02zBDlHA_Ug6wrnr5KhoN90qQjC9WIoTF9Sv80e5H3s5fD5rfuiNCGOUg0gK9Z9kz_9-p7APIeHV83ofzdTyxDXZXkvKeRNy18pzBI07WjD05AYm-FRTOos6szI3fsevC9fZ5nz4G2CeBoJfIYKfcL0RVvI1ZCsCjvUxRqBV7z3AX7fxKambuhhfdy-OTJB-geBIllCWkG54F8c1Qv4hHH98nEDH0NPmEs"/>
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">Civib Morilla</span>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-200" href="#work">Work</a>
+<a class="font-label-md text-label-md text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#tools">Tech Stack</a>
+<a class="font-label-md text-label-md text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#about">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#contact">Contact</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md font-bold active:scale-95 transition-transform">Resume</button>
+</div>
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<main class="mt-24 space-y-section-gap pb-20">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center min-h-[70vh]" id="about">
+<div class="space-y-stack-lg order-2 md:order-1">
+<div class="inline-block px-4 py-1 rounded-full border border-primary/30 bg-primary/10">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest">Full Stack Web Developer</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface">
+                    Civib Morilla
+                </h1>
+<p class="font-body-lg text-body-lg text-text-dimmed leading-relaxed max-w-xl">
+                    I am an aspiring Full-Stack Web Developer currently enrolled in the Zuitt Bootcamp, where I am building a strong foundation in both front-end and back-end development. Through hands-on projects and continuous learning, I am gaining experience in creating responsive, user-friendly, and functional web applications.
+                </p>
+<div class="flex gap-4 pt-4">
+<a class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-md text-label-md font-bold hover:shadow-[0_0_20px_rgba(175,198,255,0.4)] transition-all" href="#work">Explore Work</a>
+<button class="border border-primary text-primary px-8 py-4 rounded-lg font-label-md text-label-md font-bold hover:bg-primary/5 transition-all">Download CV</button>
+</div>
+</div>
+<div class="relative order-1 md:order-2 flex justify-center">
+<div class="relative w-72 h-72 md:w-96 md:h-96">
+<div class="absolute inset-0 bg-primary/20 rounded-full blur-[100px] animate-pulse"></div>
+<div class="relative z-10 w-full h-full rounded-full border-2 border-primary/20 p-4">
+<img alt="Civib Morilla Profile" class="w-full h-full object-cover rounded-full shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLv65V1sbRi7vr_teB-2QzjlWBJnFX23N-TnOiWajhxDJH_OYV-VtxLySjU-w8HX2ZmBPdIkoN8p0xLdHz-hjityqcK9lcqwU62O1G5uZnVWsX_yq6dSvjmGttiwvbrfXfq7ZdzV9-uBUeYNMAqZj6hljp0wzOz6VMyQq7kqzQ7TmCHIhAL_3aBAcfRLuJxCn14s07EdEf5zql8fgGs4OJFMS91sJaNmIdAeKpaJoH3BUGJJ58vUOS_DWhU"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Grid Section -->
+<section class="max-w-container-max mx-auto px-8 space-y-12" id="work">
+<div class="text-center space-y-4">
+<h2 class="font-headline-xl text-headline-xl text-on-surface">My Projects</h2>
+<p class="text-text-dimmed font-body-md max-w-2xl mx-auto">A curated selection of technical solutions, ranging from robust APIs to interactive full-stack web applications.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-grid-gutter">
+<!-- Project 1 -->
+<div class="glass-card glow-hover rounded-xl overflow-hidden group flex flex-col h-full">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A clean, professional documentation interface for an E-commerce API, featuring high-contrast text on a dark slate background. The UI design incorporates subtle glowing accents in primary blue, with code snippets and architectural diagrams displayed on translucent glassmorphic surfaces. The aesthetic is tech-focused and precise, evoking a modern developer tools dashboard." src="https://lh3.googleusercontent.com/aida/AP1WRLtN8T8oQvnI--ceM7rFaGuKhuRMRyOmmJ7l80Qj1TsefV0exbZYbYcsRi5Wv2OTZO29wY_lNwqajKG52Isw7sSQ20LGZCyVdMfL_-qG7EDm5xShqeFU2CADUDHt6BQBI9RS9DQqwzZeMiams5-CVmr3EJrWQyG_MOfE7YDYNld2X9g24LWf9-rqIFMF5UoSx0scJzaieDbdqe1j62eA4X2QUOWU36P2wq0rAzkFdwALClnXf_7X3dbytng"/>
+<div class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md">View Details</button>
+</div>
+</div>
+<div class="p-6 space-y-4 flex-grow flex flex-col">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">E-commerce API Documentation</h3>
+<p class="text-text-dimmed font-body-md line-clamp-3">Dynamic E-commerce Workflow Management. Featuring dynamic routes for order processing, real time inventory updates, and secure user authentication.</p>
+<div class="flex flex-wrap gap-2 pt-2 mt-auto">
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">Node.js</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">Postman</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="glass-card glow-hover rounded-xl overflow-hidden group flex flex-col h-full">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Technical API documentation interface for a course booking system, shown on a semi-transparent screen with a deep navy background. The design features elegant typography, modular information blocks, and a sleek sidebar navigation. Visual accents include neon blue lines and refined border shadows, creating a high-end corporate developer environment." src="https://lh3.googleusercontent.com/aida/AP1WRLsZ2Sv7BSAgYuFrX8cbSfW1ZYUS-jsV44oY9Na-cOOc-W9rl3qe-EHZ5logqDYVMPTkDHpn1Isu0JmjPJrYncaE9gvBJDzPavkIbKqJlmdpyaYpnh9hp1HpCcs9XVPI2sYF3h3vy8GrwgW0NHktCRElntDn-1WKA37E2MzVN8xAQAoRXQOo-z96v4wGgZ-2QFgvY2XojxpQUK7co0arMqa62aRylYa9B-JrbG4mhRwtrSGPv6zL4W03xQ"/>
+<div class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md">View Details</button>
+</div>
+</div>
+<div class="p-6 space-y-4 flex-grow flex flex-col">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Course Booking API Documentation</h3>
+<p class="text-text-dimmed font-body-md line-clamp-3">RESTful API for managing course enrollments, featuring user registration, authentication, and retrieval of user details.</p>
+<div class="flex flex-wrap gap-2 pt-2 mt-auto">
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">Express</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">MongoDB</span>
+</div>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="glass-card glow-hover rounded-xl overflow-hidden group flex flex-col h-full">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern web dashboard for a course enrollment platform, showcasing a grid of available learning modules with vibrant progress bars and user profile avatars. The interface utilizes a glassmorphic design system with rounded corners and soft drop shadows against a dark, atmospheric background. The color scheme is professional, dominated by deep blues and crisp whites." src="https://lh3.googleusercontent.com/aida/AP1WRLvdxyjyzijAW53LjbLqeQb6I5pxSN5qmDbTkgWKuxC6TG1cVRRu-oV8WUNySOR7yIHuvI9P_4OfO6B39YJao1i1hMT04S50V65k9qlkNsUjKJFLyEuWE_0GD8s-N0BA_tZZQcEyL5DZ3AgV7BEvzR74ZhG4a_hBUreVvaaw2f-s0rOYXEJ60ntm2xXzvVxgWCUh6jC9SaYjto9NKKe_K4rPmB41XLSA2ZYGQctz__Fw79-tkWCEqtuLQZU"/>
+<div class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md">View Details</button>
+</div>
+</div>
+<div class="p-6 space-y-4 flex-grow flex flex-col">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Course Booking App</h3>
+<p class="text-text-dimmed font-body-md line-clamp-3">A MERN-stack course enrollment system featuring user registration, authentication, and profile management.</p>
+<div class="flex flex-wrap gap-2 pt-2 mt-auto">
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">React</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">MERN</span>
+</div>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="glass-card glow-hover rounded-xl overflow-hidden group flex flex-col h-full">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-fidelity e-commerce application interface displaying a sleek product gallery with minimalist filtering controls. The design features high-resolution product photography, elegant typography, and a refined shopping cart sidebar. The aesthetic is clean and modern, leveraging a dark theme with vibrant blue call-to-action buttons and subtle glassmorphic elements." src="https://lh3.googleusercontent.com/aida/AP1WRLtu5JJ_HehwmDl4o3LkPIRu6YKhoujExc4Qz0imW5IelzKXFEM_lFWNxvtI8U6uCmuHUf5_AXz-7ZHve1boxjep5MyPixv0zn8YF15NesGon7gz8_Dp8zucezuqQuGGRxh9lv2vzNk70ymSZyl2ci_N-b8_yaVSU1FHfilRTnNbln86g--Ym-9NjnHgBeRAekDZEGTkztSKY7orD4AWBifm8sUjF1I30slEzRlQ-GVJtq6TuONqxFk2ABw"/>
+<div class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md">View Details</button>
+</div>
+</div>
+<div class="p-6 space-y-4 flex-grow flex flex-col">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">E-commerce App</h3>
+<p class="text-text-dimmed font-body-md line-clamp-3">Full MERN-stack E-commerce Platform with dynamic product catalog, real-time search, and a comprehensive admin dashboard.</p>
+<div class="flex flex-wrap gap-2 pt-2 mt-auto">
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">Fullstack</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">Redux</span>
+</div>
+</div>
+</div>
+<!-- Project 5 -->
+<div class="glass-card glow-hover rounded-xl overflow-hidden group flex flex-col h-full">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sophisticated airline booking system interface design, featuring a detailed flight search form and interactive seating chart. The UI is built with a sleek, modern aesthetic using translucent panels, crisp iconography, and a professional blue and white palette. The layout is optimized for clarity and user flow, set against a dark, tech-oriented background." src="https://lh3.googleusercontent.com/aida/AP1WRLsrv_CMIRnelKfD1xI6tJuVxYBtTL_xYQxLZvUgEZGw3X0jhNc_dxK-5o8AM6_v9zRbUI23zc2rRtCaEP7yaDYN5W14yaBgMi_zVe7Qy1dN9u7-VspezpbvhcTL53UT29GJ4R4fm4dVcX3KBG-l7WIHGRzoXCKzEKbDHQDBUwjdFr3yysU88Agq-KkrC4R_T17SbeisvBqHNSNyLZ9szqKne6Ze2OMCAwzavUDxN6nFdMEKR2opXtEvt-o"/>
+<div class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md">View Details</button>
+</div>
+</div>
+<div class="p-6 space-y-4 flex-grow flex flex-col">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Airline Booking System Mockup</h3>
+<p class="text-text-dimmed font-body-md line-clamp-3">Conceptual design showcasing UI efficiency for flight searches, visual seat selection mappings, and rapid checkout confirmations.</p>
+<div class="flex flex-wrap gap-2 pt-2 mt-auto">
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">Figma</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">UI/UX</span>
+</div>
+</div>
+</div>
+<!-- Project 6 -->
+<div class="glass-card glow-hover rounded-xl overflow-hidden group flex flex-col h-full">
+<div class="relative aspect-video overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Interactive functional prototype of an airline booking engine, showing a live dashboard with flight status trackers and mock payment gateway integration. The UI uses a sophisticated dark theme with glowing neon accents to represent real-time data flow. Modern design patterns like card-based layouts and blur effects are used to enhance the professional engineering aesthetic." src="https://lh3.googleusercontent.com/aida/AP1WRLvrpSqyJnSGluXTJJBZghOmNzOlK79hcmjfHvxz7XaL8CzKW49z17TaaoG-x8m0JDuKb0Ud5e0IPLyrVtePJKtVHWYB85UtKDc3IkcRSYJ-L-WFelcY9OtoIkjmisczqId5c_0L4cu8QCTfhLRpX9-5--XU96xtzqKgLcbDJ7VuGFNc0iTx8rXJm3aCwi14UHJ5lrBR5zKPQV11apJnZ7DtwvJ3S_kjR5PLOlClhCCmWUfjPYQiiAKnug"/>
+<div class="absolute inset-0 bg-background/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-sm">
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md">View Details</button>
+</div>
+</div>
+<div class="p-6 space-y-4 flex-grow flex flex-col">
+<h3 class="font-headline-lg text-headline-lg text-on-surface">Airline Booking System Prototype</h3>
+<p class="text-text-dimmed font-body-md line-clamp-3">Interactive full functional simulation prototype. Simulating end-to-end airline booking functionalities.</p>
+<div class="flex flex-wrap gap-2 pt-2 mt-auto">
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">Javascript</span>
+<span class="font-label-sm text-label-sm px-2 py-1 bg-surface-container-high border border-border-subtle rounded text-primary">Prototype</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tools / Tech Stack Section -->
+<section class="max-w-container-max mx-auto px-8 space-y-12" id="tools">
+<div class="flex flex-col items-center space-y-4">
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Tech Stack</h2>
+<div class="h-1 w-24 bg-primary rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Front End -->
+<div class="glass-card p-8 rounded-2xl space-y-8">
+<h4 class="font-label-md text-label-md text-primary tracking-widest uppercase text-center border-b border-border-subtle pb-4">Front End</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">html</span>
+<span class="font-label-sm text-label-sm">HTML5</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">css</span>
+<span class="font-label-sm text-label-sm">CSS3</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">grid_view</span>
+<span class="font-label-sm text-label-sm">Bootstrap</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">javascript</span>
+<span class="font-label-sm text-label-sm">Javascript</span>
+</div>
+</div>
+</div>
+<!-- MERN -->
+<div class="glass-card p-8 rounded-2xl space-y-8 border-primary/20">
+<h4 class="font-label-md text-label-md text-primary tracking-widest uppercase text-center border-b border-border-subtle pb-4">MERN Stack</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">database</span>
+<span class="font-label-sm text-label-sm">MongoDB</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">terminal</span>
+<span class="font-label-sm text-label-sm">Express</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">east</span>
+<span class="font-label-sm text-label-sm">React</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">token</span>
+<span class="font-label-sm text-label-sm">Node</span>
+</div>
+</div>
+</div>
+<!-- Other Tools -->
+<div class="glass-card p-8 rounded-2xl space-y-8">
+<h4 class="font-label-md text-label-md text-primary tracking-widest uppercase text-center border-b border-border-subtle pb-4">Other Tools</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">cloud_upload</span>
+<span class="font-label-sm text-label-sm">Heroku</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">commit</span>
+<span class="font-label-sm text-label-sm">Git</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">api</span>
+<span class="font-label-sm text-label-sm">Postman</span>
+</div>
+<div class="flex flex-col items-center gap-2 p-4 rounded-xl bg-surface-container-low border border-border-subtle/50 group hover:border-primary/50 transition-colors">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors">code</span>
+<span class="font-label-sm text-label-sm">Sublime</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="max-w-container-max mx-auto px-8" id="contact">
+<div class="glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+<div class="p-12 space-y-8">
+<div class="space-y-4">
+<h2 class="font-headline-xl text-headline-xl text-on-surface">Let's Connect</h2>
+<p class="text-text-dimmed font-body-md">Open for collaborations and new opportunities. Feel free to reach out via the form or social channels.</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined p-3 bg-surface-container rounded-lg text-primary">mail</span>
+<div>
+<p class="font-label-sm text-label-sm text-text-dimmed uppercase">Email</p>
+<p class="font-body-md">contact@civibmorilla.dev</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="material-symbols-outlined p-3 bg-surface-container rounded-lg text-primary">location_on</span>
+<div>
+<p class="font-label-sm text-label-sm text-text-dimmed uppercase">Location</p>
+<p class="font-body-md" data-location="Mariveles, Bataan">Mariveles, Bataan, Philippines</p>
+</div>
+</div>
+</div>
+<div class="flex gap-4 pt-8">
+<a class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container border border-border-subtle text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="https://www.linkedin.com/in/civib-morilla-79aa20272">
+<span class="material-symbols-outlined">link</span>
+</a>
+<a class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container border border-border-subtle text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="https://github.com/civibmorilla">
+<span class="material-symbols-outlined">code</span>
+</a>
+<a class="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container border border-border-subtle text-on-surface-variant hover:text-primary hover:border-primary transition-all" href="https://discord.com/users/civib.morilla_47732">
+<span class="material-symbols-outlined">chat</span>
+</a>
+</div>
+</div>
+<div class="bg-surface-container-low p-12 border-l border-border-subtle">
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-text-dimmed ml-1">Full Name</label>
+<input class="w-full bg-background border border-border-subtle rounded-xl px-4 py-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-surface-variant" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-text-dimmed ml-1">Email Address</label>
+<input class="w-full bg-background border border-border-subtle rounded-xl px-4 py-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-surface-variant" placeholder="john@example.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-label-sm text-text-dimmed ml-1">Message</label>
+<textarea class="w-full bg-background border border-border-subtle rounded-xl px-4 py-3 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all placeholder:text-surface-variant" placeholder="How can I help you?" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-headline-lg font-bold hover:shadow-[0_0_20px_rgba(175,198,255,0.3)] active:scale-[0.98] transition-all" type="submit">
+                            Send Message
+                        </button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto border-t border-border-subtle bg-surface-container-lowest dark:bg-surface-container-lowest">
+<div class="flex flex-col items-center md:items-start gap-2 mb-8 md:mb-0">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">fin</span>
+<p class="font-body-md text-body-md text-text-dimmed">© 2024 Civib Morilla. All rights reserved.</p>
+</div>
+<div class="flex gap-8">
+<a class="font-body-md text-body-md text-dimmed hover:text-on-surface transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-dimmed hover:text-on-surface transition-colors" href="#">Terms of Service</a>
+</div>
+</footer>
+<!-- Interactive Atmospheric Script -->
+<script>
+        // Subtle cursor following effect for light glow
+        const glow = document.createElement('div');
+        glow.className = 'fixed inset-0 pointer-events-none z-[-1] opacity-20 transition-opacity duration-1000';
+        glow.style.background = 'radial-gradient(circle 400px at var(--x) var(--y), rgba(175, 198, 255, 0.15), transparent 80%)';
+        document.body.appendChild(glow);
+
+        window.addEventListener('mousemove', (e) => {
+            document.body.style.setProperty('--x', e.clientX + 'px');
+            document.body.style.setProperty('--y', e.clientY + 'px');
+        });
+
+        // Smooth reveal on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>
